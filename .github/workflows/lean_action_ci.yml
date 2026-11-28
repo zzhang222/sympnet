@@ -13,7 +13,10 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: docgen-action@v1 uses ruby/setup-ruby v1.237.0, which has no Ruby
+    # builds for ubuntu-26.04 (what ubuntu-latest now resolves to), so the
+    # Jekyll step fails after the docs are built.
+    runs-on: ubuntu-24.04
 
     steps:
       # Building API docs for all of Mathlib needs far more disk than the runner
