@@ -33,3 +33,7 @@ jobs:
       # Docs take hours on a cold cache, so build and deploy them only from main.
       - uses: leanprover-community/docgen-action@v1
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          # docs/ holds BLUEPRINT.md, not a Jekyll site. Pointing homepage at a folder
+          # that doesn't exist makes the action skip Jekyll and publish only the API docs.
+          homepage: _site_api_only
